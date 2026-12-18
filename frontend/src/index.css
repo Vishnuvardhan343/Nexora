@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+}
+
+.card-surface {
+  @apply bg-white rounded-2xl border border-slate-200/80 shadow-sm;
+}
+
+/* Viewport-locked workspace shell: sidebar and top header stay fixed while only main scrolls */
+html.nexora-portal-lock,
+html.nexora-portal-lock body,
+html.nexora-portal-lock #root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.nexora-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #F8FAFC;
+}
+
+.nexora-shell-sidebar {
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nexora-shell-body {
+  flex: 1 1 0%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.nexora-shell-header {
+  position: relative;
+  flex-shrink: 0;
+  height: 4rem;
+  z-index: 30;
+}
+
+.nexora-shell-main {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+}
